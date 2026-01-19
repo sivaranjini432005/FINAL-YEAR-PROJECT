@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course - SkillNEST </title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>SkillNEST </span>
+            </div>
+            
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="courses.html" class="nav-link">Courses</a>
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+            </div>
+            
+            <div class="nav-actions">
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Search courses...">
+                    <i class="fas fa-search"></i>
+                </div>
+                
+                <div class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </div>
+                
+                <div class="user-section" id="userSection">
+                    <div class="login-btn" id="loginBtn">
+                        <i class="fas fa-user"></i>
+                        <span>Login</span>
+                    </div>
+                    <div class="user-info" id="userInfo" style="display: none;">
+                        <i class="fas fa-user-circle"></i>
+                        <span id="welcomeText">User</span>
+                        <button id="logoutBtn" style="margin-left: 10px; padding: 5px 10px; background: #dc3545; color: white; border: none; border-radius: 3px; cursor: pointer;">Logout</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mobile-menu-toggle" id="mobileMenuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Course Header -->
+    <section class="course-header">
+        <div class="container">
+            <div class="course-header-content">
+                <div class="course-info">
+                    <h1 id="courseTitle">JavaScript Mastery</h1>
+                    <p id="courseDescription">Become a JavaScript expert. Learn ES6+, async programming, DOM manipulation, and modern frameworks.</p>
+                    <div class="course-meta">
+                        <span class="difficulty medium">Medium</span>
+                        <span class="duration"><i class="fas fa-clock"></i> 8 weeks</span>
+                        <span class="rating"><i class="fas fa-star"></i> 4.9</span>
+                    </div>
+                </div>
+                <div class="course-progress">
+                    <div class="progress-circle">
+                        <svg class="progress-ring" width="120" height="120">
+                            <circle class="progress-ring-circle" stroke="#e0e0e0" stroke-width="8" fill="transparent" r="52" cx="60" cy="60"/>
+                            <circle class="progress-ring-fill" stroke="#4CAF50" stroke-width="8" fill="transparent" r="52" cx="60" cy="60" id="progressCircle"/>
+                        </svg>
+                        <div class="progress-text">
+                            <span id="progressPercent">0%</span>
+                            <span>Complete</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Course Navigation -->
+    <section class="course-nav">
+        <div class="container">
+            <div class="course-nav-tabs">
+                <button class="nav-tab active" data-tab="plan">Learning Plan</button>
+                <button class="nav-tab quiz-tab" data-tab="quiz">
+                    <i class="fas fa-question-circle"></i>
+                    Quiz
+                </button>
+                <button class="nav-tab" data-tab="assistant">
+                    <i class="fas fa-robot"></i>
+                    AI Assistant
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Course Content -->
+    <section class="course-content">
+        <div class="container">
+            <!-- Learning Plan Tab -->
+            <div class="tab-content active" id="plan">
+                <div class="learning-plan">
+                    <h2>8-Week Learning Plan</h2>
+                    <p class="plan-description">Complete each week sequentially to unlock the next. Track your progress and earn achievements!</p>
+                    
+                    <div class="weeks-container" id="weeksContainer">
+                        <!-- Weeks will be generated dynamically -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Tab -->
+            <div class="tab-content" id="quiz">
+                <div class="quiz-container">
+                    <h2>Course Quiz</h2>
+                    <p class="quiz-description">Test your knowledge with multiple choice questions. You have 20 minutes to complete the quiz.</p>
+                    
+                    <div class="quiz-timer">
+                        <i class="fas fa-clock"></i>
+                        <span id="quizTimer">20:00</span>
+                    </div>
+                    
+                    <div class="quiz-content" id="quizContent">
+                        <!-- Quiz questions will be generated dynamically -->
+                    </div>
+                    
+                    <div class="quiz-actions">
+                        <button class="btn-secondary" id="startQuizBtn">Start Quiz</button>
+                        <button class="btn-primary" id="submitQuizBtn" style="display: none;">Submit Quiz</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Assistant Tab -->
+            <div class="tab-content" id="assistant">
+                <div class="assistant-container">
+                    <h2>Study With Me AI Assistant</h2>
+                    <p class="assistant-description">Get personalized help and hints for your learning journey. Ask questions about any topic!</p>
+                    
+                    <div class="chat-container">
+                        <div class="chat-messages" id="chatMessages">
+                            <div class="message assistant-message">
+                                <div class="message-avatar">
+                                    <i class="fas fa-robot"></i>
+                                </div>
+                                <div class="message-content">
+                                    <p>Hello! I'm your AI learning assistant. I can help you with:</p>
+                                    <ul>
+                                        <li>Explaining difficult concepts</li>
+                                        <li>Providing hints for exercises</li>
+                                        <li>Answering questions about the course</li>
+                                        <li>Giving study tips and strategies</li>
+                                    </ul>
+                                    <p>What would you like to know?</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-input-container">
+                            <div class="voice-input">
+                                <button class="voice-btn" id="voiceBtn">
+                                    <i class="fas fa-microphone"></i>
+                                </button>
+                            </div>
+                            <input type="text" id="chatInput" placeholder="Ask me anything about the course...">
+                            <button class="send-btn" id="sendBtn">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievement Modal -->
+    <div class="modal" id="achievementModal">
+        <div class="modal-content achievement-modal">
+            <div class="achievement-content">
+                <div class="achievement-icon">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <h2>Congratulations!</h2>
+                <p id="achievementText">You've completed Week 1!</p>
+                <div class="achievement-badge">
+                    <i class="fas fa-medal"></i>
+                    <span id="badgeName">Week 1 Complete</span>
+                </div>
+                <button class="btn-primary" id="closeAchievement">Awesome!</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quiz Results Modal -->
+    <div class="modal" id="quizResultsModal">
+        <div class="modal-content quiz-results-modal">
+            <div class="quiz-results-content">
+                <div class="results-header">
+                    <h2>Quiz Results</h2>
+                    <div class="score-circle">
+                        <span id="quizScore">0/5</span>
+                    </div>
+                </div>
+                <div class="results-details">
+                    <p id="quizPercentage">0%</p>
+                    <p id="quizMessage">Keep studying!</p>
+                </div>
+                <div class="stars-container">
+                    <div class="stars" id="quizStars">
+                        <!-- Stars will be generated based on score -->
+                    </div>
+                </div>
+                <button class="btn-primary" id="closeQuizResults">Continue Learning</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Certificate Modal -->
+    <div class="modal" id="certificateModal">
+        <div class="modal-content certificate-modal">
+            <div class="certificate-content">
+                <div class="certificate-header">
+                    <h2>🎉 Course Completed!</h2>
+                    <p>Congratulations on completing the course!</p>
+                </div>
+                <div class="certificate-preview">
+                    <div class="certificate">
+                        <div class="certificate-border">
+                            <div class="certificate-content-inner">
+                                <h3>Certificate of Completion</h3>
+                                <p>This certifies that</p>
+                                <h4 id="certificateName">Student Name</h4>
+                                <p>has successfully completed</p>
+                                <h5 id="certificateCourse">JavaScript Mastery</h5>
+                                <p>with excellence</p>
+                                <div class="certificate-date">
+                                    <span id="certificateDate">December 2024</span>
+                                </div>
+                                <div class="certificate-signature">
+                                    <p>SkillNESTeam</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="certificate-actions">
+                    <button class="btn-secondary" id="downloadCert">Download Certificate</button>
+                    <button class="btn-primary" id="closeCert">Continue</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Welcome to SkillNES</h2>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Get Started</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

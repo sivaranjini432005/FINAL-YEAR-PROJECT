@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Analyzer - SkillNEST</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .resume-analyzer-container {
+            max-width: 800px;
+            margin: 120px auto var(--spacing-12);
+            padding: 0 var(--spacing-4);
+        }
+
+        .analyzer-header {
+            text-align: center;
+            margin-bottom: var(--spacing-12);
+        }
+
+        .analyzer-header h1 {
+            font-size: var(--font-size-4xl);
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: var(--spacing-4);
+        }
+
+        .analyzer-header p {
+            font-size: var(--font-size-lg);
+            color: var(--gray-600);
+        }
+
+        .analyzer-card {
+            background: var(--white);
+            border-radius: var(--radius-2xl);
+            padding: var(--spacing-8);
+            box-shadow: var(--shadow-lg);
+            transition: all var(--transition-normal);
+        }
+
+        .step-section {
+            display: none;
+            animation: fadeInUp 0.5s ease-out;
+        }
+
+        .step-section.active {
+            display: block;
+        }
+
+        .step-header {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-4);
+            margin-bottom: var(--spacing-6);
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: var(--font-size-xl);
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .step-title {
+            font-size: var(--font-size-2xl);
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        .form-group {
+            margin-bottom: var(--spacing-6);
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: var(--gray-700);
+            margin-bottom: var(--spacing-3);
+            font-size: var(--font-size-base);
+        }
+
+        .form-group select,
+        .form-group input[type="file"] {
+            width: 100%;
+            padding: var(--spacing-4);
+            border: 2px solid var(--gray-300);
+            border-radius: var(--radius-lg);
+            font-size: var(--font-size-base);
+            transition: all var(--transition-fast);
+            background: var(--white);
+        }
+
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgb(99 102 241 / 0.1);
+        }
+
+        .file-upload-area {
+            border: 2px dashed var(--gray-300);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-8);
+            text-align: center;
+            background: var(--gray-50);
+            transition: all var(--transition-normal);
+            cursor: pointer;
+        }
+
+        .file-upload-area:hover {
+            border-color: var(--primary-color);
+            background: var(--gray-100);
+        }
+
+        .file-upload-area.dragover {
+            border-color: var(--primary-color);
+            background: var(--primary-color);
+            background-opacity: 0.1;
+        }
+
+        .file-upload-icon {
+            font-size: var(--font-size-4xl);
+            color: var(--primary-color);
+            margin-bottom: var(--spacing-4);
+        }
+
+        .file-upload-text {
+            font-size: var(--font-size-lg);
+            font-weight: 600;
+            color: var(--gray-700);
+            margin-bottom: var(--spacing-2);
+        }
+
+        .file-upload-hint {
+            font-size: var(--font-size-sm);
+            color: var(--gray-500);
+        }
+
+        .file-input-hidden {
+            display: none;
+        }
+
+        .file-selected {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-3);
+            padding: var(--spacing-4);
+            background: var(--success-color);
+            color: var(--white);
+            border-radius: var(--radius-md);
+            margin-top: var(--spacing-4);
+            font-weight: 600;
+        }
+
+        .file-selected i {
+            font-size: var(--font-size-xl);
+        }
+
+        .btn-analyze {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            border: none;
+            padding: var(--spacing-4) var(--spacing-6);
+            border-radius: var(--radius-lg);
+            font-size: var(--font-size-lg);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--spacing-3);
+            margin-top: var(--spacing-6);
+        }
+
+        .btn-analyze:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .btn-analyze:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .error-message {
+            color: var(--danger-color);
+            font-size: var(--font-size-sm);
+            margin-top: var(--spacing-2);
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+            animation: shake 0.5s ease-out;
+        }
+
+        .success-message {
+            color: var(--success-color);
+            font-size: var(--font-size-sm);
+            margin-top: var(--spacing-2);
+            display: none;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+
+        .domain-info {
+            background: var(--gray-50);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-4);
+            margin-top: var(--spacing-4);
+            font-size: var(--font-size-sm);
+            color: var(--gray-600);
+        }
+
+        .domain-info i {
+            color: var(--primary-color);
+            margin-right: var(--spacing-2);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>SKILLS NEST</span>
+            </div>
+            
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="courses.html" class="nav-link">Courses</a>
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+            </div>
+            
+            <div class="nav-actions">
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Search courses...">
+                    <i class="fas fa-search"></i>
+                </div>
+                
+                <div class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </div>
+                
+                <div class="user-section" id="userSection">
+                    <div class="login-btn" id="loginBtn">
+                        <i class="fas fa-user"></i>
+                        <span>Login</span>
+                    </div>
+                    <div class="user-info" id="userInfo" style="display: none;">
+                        <i class="fas fa-user-circle"></i>
+                        <span id="welcomeText">User</span>
+                        <button id="logoutBtn" style="margin-left: 10px; padding: 5px 10px; background: #dc3545; color: white; border: none; border-radius: 3px; cursor: pointer;">Logout</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mobile-menu-toggle" id="mobileMenuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Resume Analyzer Content -->
+    <div class="resume-analyzer-container">
+        <div class="analyzer-header">
+            <h1><i class="fas fa-file-alt"></i> Resume Analyzer</h1>
+            <p>Get instant feedback on your resume. Analyze formatting, keywords, skills, and get personalized suggestions.</p>
+        </div>
+
+        <div class="analyzer-card">
+            <!-- Step 1: Domain Selection -->
+            <div class="step-section active" id="domainStep">
+                <div class="step-header">
+                    <div class="step-number">1</div>
+                    <h2 class="step-title">Choose Your Domain</h2>
+                </div>
+                <div class="form-group">
+                    <label for="domainSelect">
+                        <i class="fas fa-briefcase"></i> Select Your Career Domain
+                    </label>
+                    <select id="domainSelect" required>
+                        <option value="">-- Select a domain --</option>
+                        <option value="software-development">Software Development</option>
+                        <option value="data-science">Data Science</option>
+                        <option value="web-development">Web Development</option>
+                        <option value="mobile-development">Mobile Development</option>
+                        <option value="devops">DevOps</option>
+                        <option value="cybersecurity">Cybersecurity</option>
+                        <option value="ui-ux-design">UI/UX Design</option>
+                        <option value="product-management">Product Management</option>
+                        <option value="marketing">Marketing</option>
+                        <option value="finance">Finance</option>
+                        <option value="healthcare">Healthcare</option>
+                        <option value="education">Education</option>
+                        <option value="other">Other</option>
+                    </select>
+                    <div class="error-message" id="domainError">Please select a domain to continue.</div>
+                    <div class="domain-info">
+                        <i class="fas fa-info-circle"></i>
+                        <strong>Why select a domain?</strong> This helps us provide domain-specific analysis and suggestions tailored to your field.
+                    </div>
+                </div>
+                <button type="button" class="btn-analyze" id="continueBtn">
+                    Continue <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <!-- Step 2: Resume Upload -->
+            <div class="step-section" id="uploadStep">
+                <div class="step-header">
+                    <div class="step-number">2</div>
+                    <h2 class="step-title">Upload Your Resume</h2>
+                </div>
+                <div class="form-group">
+                    <label for="resumeFile">
+                        <i class="fas fa-file-upload"></i> Select Resume File
+                    </label>
+                    <div class="file-upload-area" id="fileUploadArea">
+                        <div class="file-upload-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <div class="file-upload-text">Drag & drop your resume here</div>
+                        <div class="file-upload-hint">or click to browse</div>
+                        <div class="file-upload-hint">Supported formats: PDF, DOC, DOCX (Max 5MB)</div>
+                    </div>
+                    <input type="file" id="resumeFile" class="file-input-hidden" accept=".pdf,.doc,.docx" required>
+                    <div class="error-message" id="fileError"></div>
+                    <div class="success-message" id="fileSuccess"></div>
+                    <div id="fileSelected" class="file-selected" style="display: none;">
+                        <i class="fas fa-check-circle"></i>
+                        <span id="fileName"></span>
+                    </div>
+                </div>
+                <button type="button" class="btn-analyze" id="analyzeBtn" disabled>
+                    <i class="fas fa-search"></i> Analyze Resume
+                </button>
+                <button type="button" class="btn-secondary" id="backBtn" style="width: 100%; margin-top: var(--spacing-3);">
+                    <i class="fas fa-arrow-left"></i> Back to Domain Selection
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Welcome to SkillNES</h2>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Get Started</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        // Resume Analyzer specific JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            const domainSelect = document.getElementById('domainSelect');
+            const continueBtn = document.getElementById('continueBtn');
+            const backBtn = document.getElementById('backBtn');
+            const domainStep = document.getElementById('domainStep');
+            const uploadStep = document.getElementById('uploadStep');
+            const fileUploadArea = document.getElementById('fileUploadArea');
+            const resumeFile = document.getElementById('resumeFile');
+            const analyzeBtn = document.getElementById('analyzeBtn');
+            const fileSelected = document.getElementById('fileSelected');
+            const fileName = document.getElementById('fileName');
+            const domainError = document.getElementById('domainError');
+            const fileError = document.getElementById('fileError');
+            const fileSuccess = document.getElementById('fileSuccess');
+
+            let selectedDomain = '';
+            let selectedFile = null;
+
+            // Continue button - validate domain and show upload step
+            continueBtn.addEventListener('click', function() {
+                const domain = domainSelect.value.trim();
+                
+                if (!domain) {
+                    domainError.classList.add('show');
+                    domainSelect.style.borderColor = 'var(--danger-color)';
+                    return;
+                }
+
+                domainError.classList.remove('show');
+                domainSelect.style.borderColor = 'var(--gray-300)';
+                selectedDomain = domain;
+                
+                // Smooth transition to upload step
+                domainStep.classList.remove('active');
+                setTimeout(() => {
+                    uploadStep.classList.add('active');
+                }, 150);
+            });
+
+            // Back button - return to domain selection
+            backBtn.addEventListener('click', function() {
+                uploadStep.classList.remove('active');
+                setTimeout(() => {
+                    domainStep.classList.add('active');
+                }, 150);
+                
+                // Reset file selection
+                resumeFile.value = '';
+                selectedFile = null;
+                fileSelected.style.display = 'none';
+                analyzeBtn.disabled = true;
+                fileError.classList.remove('show');
+                fileSuccess.classList.remove('show');
+            });
+
+            // File upload area click
+            fileUploadArea.addEventListener('click', function() {
+                resumeFile.click();
+            });
+
+            // Drag and drop functionality
+            fileUploadArea.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                fileUploadArea.classList.add('dragover');
+            });
+
+            fileUploadArea.addEventListener('dragleave', function(e) {
+                e.preventDefault();
+                fileUploadArea.classList.remove('dragover');
+            });
+
+            fileUploadArea.addEventListener('drop', function(e) {
+                e.preventDefault();
+                fileUploadArea.classList.remove('dragover');
+                
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    handleFileSelection(files[0]);
+                }
+            });
+
+            // File input change
+            resumeFile.addEventListener('change', function(e) {
+                if (e.target.files.length > 0) {
+                    handleFileSelection(e.target.files[0]);
+                }
+            });
+
+            // Handle file selection with validation
+            function handleFileSelection(file) {
+                fileError.classList.remove('show');
+                fileSuccess.classList.remove('show');
+                
+                // Validate file type
+                const allowedTypes = ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+                const allowedExtensions = ['.pdf', '.doc', '.docx'];
+                const fileExtension = '.' + file.name.split('.').pop().toLowerCase();
+                
+                if (!allowedTypes.includes(file.type) && !allowedExtensions.includes(fileExtension)) {
+                    fileError.textContent = 'Invalid file type. Please upload a PDF, DOC, or DOCX file.';
+                    fileError.classList.add('show');
+                    resumeFile.value = '';
+                    return;
+                }
+
+                // Validate file size (5MB max)
+                const maxSize = 5 * 1024 * 1024; // 5MB in bytes
+                if (file.size > maxSize) {
+                    fileError.textContent = 'File size exceeds 5MB limit. Please upload a smaller file.';
+                    fileError.classList.add('show');
+                    resumeFile.value = '';
+                    return;
+                }
+
+                // Success - file is valid
+                selectedFile = file;
+                fileName.textContent = file.name;
+                fileSelected.style.display = 'flex';
+                fileSuccess.textContent = 'File selected successfully!';
+                fileSuccess.classList.add('show');
+                analyzeBtn.disabled = false;
+            }
+
+            // Analyze button
+            analyzeBtn.addEventListener('click', function() {
+                if (!selectedFile || !selectedDomain) {
+                    fileError.textContent = 'Please select both domain and resume file.';
+                    fileError.classList.add('show');
+                    return;
+                }
+
+                // Show loading state
+                analyzeBtn.disabled = true;
+                analyzeBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Analyzing...';
+
+                // Simulate analysis (replace with actual API call)
+                setTimeout(() => {
+                    // For now, show a success message
+                    // In production, this would navigate to results page or show results
+                    alert(`Resume analysis started!\n\nDomain: ${domainSelect.options[domainSelect.selectedIndex].text}\nFile: ${selectedFile.name}\n\nAnalysis feature will be implemented next.`);
+                    
+                    // Reset button
+                    analyzeBtn.disabled = false;
+                    analyzeBtn.innerHTML = '<i class="fas fa-search"></i> Analyze Resume';
+                }, 2000);
+            });
+
+            // Domain select change - clear error on selection
+            domainSelect.addEventListener('change', function() {
+                if (this.value) {
+                    domainError.classList.remove('show');
+                    this.style.borderColor = 'var(--gray-300)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

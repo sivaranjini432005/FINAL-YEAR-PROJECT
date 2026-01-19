@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillNEST - Master Programming & Languages</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>SKILLS NEST</span>
+            </div>
+            
+            <div class="nav-links">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="courses.html" class="nav-link">Courses</a>
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+            </div>
+            
+            <div class="nav-actions">
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Search courses...">
+                    <i class="fas fa-search"></i>
+                </div>
+                
+                <div class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </div>
+                
+                <div class="user-section" id="userSection">
+                    <div class="login-btn" id="loginBtn">
+                        <i class="fas fa-user"></i>
+                        <span>Login</span>
+                    </div>
+                    <div class="user-info" id="userInfo" style="display: none;">
+                        <i class="fas fa-user-circle"></i>
+                        <span id="welcomeText">User</span>
+                        <button id="logoutBtn" style="margin-left: 10px; padding: 5px 10px; background: #dc3545; color: white; border: none; border-radius: 3px; cursor: pointer;">Logout</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mobile-menu-toggle" id="mobileMenuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Marquee Section -->
+    <div class="marquee-container">
+        <div class="marquee">
+            <span>🚀 Master Python Programming</span>
+            <span>🗣️ Learn French Fluently</span>
+            <span>💻 Build with React</span>
+            <span>🌍 Speak Spanish</span>
+            <span>⚡ JavaScript Mastery</span>
+            <span>🇯🇵 Japanese Language</span>
+            <span>🔧 C++ Development</span>
+            <span>🇩🇪 German Conversation</span>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-left">
+                    <div class="robot-container">
+                        <div class="robot">
+                            <div class="robot-head">
+                                <div class="robot-eyes">
+                                    <div class="eye left-eye"></div>
+                                    <div class="eye right-eye"></div>
+                                </div>
+                                <div class="robot-mouth"></div>
+                            </div>
+                            <div class="robot-body">
+                                <div class="robot-antenna"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hero-right">
+                    <h1 class="hero-title">
+                        <span class="typing-text" id="typingText">Learn Programming...</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        Master both programming languages and spoken languages with our comprehensive learning platform. 
+                        Interactive courses, real-time progress tracking, and AI-powered assistance.
+                    </p>
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <span class="stat-number">16</span>
+                            <span class="stat-label">Courses</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">500+</span>
+                            <span class="stat-label">Students</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">95%</span>
+                            <span class="stat-label">Success Rate</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about">
+        <div class="container">
+            <div class="about-card">
+                <h2>Why Choose Skillnest?</h2>
+                <p>
+                    Skills Nest is your ultimate destination for mastering both programming and spoken languages. 
+                    Our platform combines cutting-edge technology with proven learning methodologies to provide 
+                    an immersive, interactive, and personalized learning experience.
+                </p>
+                <div class="features">
+                    <div class="feature">
+                        <i class="fas fa-brain"></i>
+                        <h3>AI-Powered Learning</h3>
+                        <p>Personalized study plans and intelligent progress tracking</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-certificate"></i>
+                        <h3>Certificates</h3>
+                        <p>Earn recognized certificates upon course completion</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-trophy"></i>
+                        <h3>Achievements</h3>
+                        <p>Unlock badges and achievements as you progress</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Course Selection Section -->
+    <section class="course-selection">
+        <div class="container">
+            <h2 class="section-title">What Do You Want To Learn?</h2>
+            <div class="course-cards">
+                <div class="course-card programming-card" onclick="navigateToCourses('programming')">
+                    <div class="card-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>Programming Languages</h3>
+                    <p>Master HTML, CSS, JavaScript, Python, Java, C++, React, and Node.js with hands-on projects and real-world applications.</p>
+                    <div class="card-stats">
+                        <span><i class="fas fa-book"></i> 8 Courses</span>
+                        <span><i class="fas fa-clock"></i> 40+ Hours</span>
+                    </div>
+                    <div class="card-button">
+                        <span>Start Learning</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                </div>
+                
+                <div class="course-card spoken-card" onclick="navigateToCourses('spoken')">
+                    <div class="card-icon">
+                        <i class="fas fa-language"></i>
+                    </div>
+                    <h3>Spoken Languages</h3>
+                    <p>Learn English, French, Spanish, German, Japanese, Chinese, Tamil, and Hindi with native pronunciation and cultural insights.</p>
+                    <div class="card-stats">
+                        <span><i class="fas fa-book"></i> 8 Languages</span>
+                        <span><i class="fas fa-clock"></i> 50+ Hours</span>
+                    </div>
+                    <div class="card-button">
+                        <span>Start Learning</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                </div>
+                
+                <div class="course-card resume-card" onclick="navigateToResumeAnalyzer()">
+                    <div class="card-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h3>Resume Analyzer</h3>
+                    <p>Get instant feedback on your resume. Analyze formatting, keywords, skills, and get personalized suggestions to improve your job application success rate.</p>
+                    <div class="card-stats">
+                        <span><i class="fas fa-check-circle"></i> AI-Powered</span>
+                        <span><i class="fas fa-chart-line"></i> Instant Analysis</span>
+                    </div>
+                    <div class="card-button">
+                        <span>Analyze Resume</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>SkillNEST</h3>
+                    <p>Your gateway to mastering programming and spoken languages through interactive, AI-powered learning experiences.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="courses.html">Courses</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-envelope"></i> support@.com</p>
+                    <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025SkillNES. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Welcome to SkillNES</h2>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Get Started</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+<!-- 
+Fix for search buttons issue: 
+Make sure only one search container exists and clearSearch button displays correctly on input. 
+Also ensure the nav HTML is not duplicated or broken.
+Below is a script to manage clearSearch, and a CSS fix for search container display.
+-->
+
+<style>
+/* Make sure nav .search-container elements display inline and buttons align */
+.search-container {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+.search-container input[type="text"] {
+    flex: 1;
+}
+.search-container button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+</style>
+<script>
+// Hide/show clearSearchBtn based on input value
+document.addEventListener('DOMContentLoaded', function () {
+    var searchInput = document.getElementById('searchInput');
+    var clearBtn = document.getElementById('clearSearchBtn');
+    if (searchInput && clearBtn) {
+        searchInput.addEventListener('input', function () {
+            if (searchInput.value.length > 0) {
+                clearBtn.style.display = 'inline-flex';
+            } else {
+                clearBtn.style.display = 'none';
+            }
+        });
+        clearBtn.addEventListener('click', function (e) {
+            e.preventDefault();
+            searchInput.value = '';
+            clearBtn.style.display = 'none';
+            // Optionally: Trigger input event to reset search results, if needed
+            var event = new Event('input', { bubbles: true });
+            searchInput.dispatchEvent(event);
+        });
+    }
+});
+</script>

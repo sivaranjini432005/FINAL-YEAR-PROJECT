@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses - LearnHub</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>SKILLS NEST</span>
+            </div>
+            
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="courses.html" class="nav-link active">Courses</a>
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+            </div>
+            
+            <div class="nav-actions">
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Search courses...">
+                    <i class="fas fa-search"></i>
+                </div>
+                
+                <div class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </div>
+                
+                <div class="user-section" id="userSection">
+                    <div class="login-btn" id="loginBtn">
+                        <i class="fas fa-user"></i>
+                        <span>Login</span>
+                    </div>
+                    <div class="user-info" id="userInfo" style="display: none;">
+                        <i class="fas fa-user-circle"></i>
+                        <span id="welcomeText">User</span>
+                        <button id="logoutBtn" style="margin-left: 10px; padding: 5px 10px; background: #dc3545; color: white; border: none; border-radius: 3px; cursor: pointer;">Logout</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mobile-menu-toggle" id="mobileMenuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">
+                <span id="greetingText">Hello, Guest!</span>
+                <span class="typing-cursor">|</span>
+            </h1>
+            <p class="page-subtitle">Choose your learning path and start your journey</p>
+        </div>
+    </section>
+
+    <!-- Filters Section -->
+    <section class="filters-section">
+        <div class="container">
+            <div class="filters-container">
+                <div class="filter-group">
+                    <label for="typeFilter">Course Type</label>
+                    <select id="typeFilter">
+                        <option value="all">All Courses</option>
+                        <option value="programming">Programming</option>
+                        <option value="spoken">Spoken Languages</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="difficultyFilter">Difficulty</label>
+                    <select id="difficultyFilter">
+                        <option value="all">All Levels</option>
+                        <option value="easy">Easy</option>
+                        <option value="medium">Medium</option>
+                        <option value="hard">Hard</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="sortFilter">Sort By</label>
+                    <select id="sortFilter">
+                        <option value="name">Name</option>
+                        <option value="rating">Rating</option>
+                        <option value="difficulty">Difficulty</option>
+                    </select>
+                </div>
+                
+                <button class="clear-filters-btn" id="clearFilters">
+                    <i class="fas fa-times"></i>
+                    Clear Filters
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Grid -->
+    <section class="courses-section">
+        <div class="container">
+            <div class="courses-grid" id="coursesGrid">
+                <!-- Programming Courses -->
+                <div class="course-card" data-type="programming" data-difficulty="easy" data-rating="4.8">
+                    <div class="course-image">
+                        <i class="fab fa-html5"></i>
+                    </div>
+                    <div class="course-content">
+                        <div class="course-header">
+                            <h3>HTML Fundamentals</h3>
+                            <div class="course-rating">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span>4.8</span>
+                            </div>
+                        </div>
+                        <p class="course-description">
+                            Master the foundation of web development with HTML. Learn semantic markup, forms, tables, and modern HTML5 features.
+                        </p>
+                        <div class="course-meta">
+                            <span class="difficulty easy">Easy</span>
+                            <span class="duration"><i class="fas fa-clock"></i> 5 weeks</span>
+                            <span class="students"><i class="fas fa-users"></i> 1.2k students</span>
+                        </div>
+                        <button class="course-btn" onclick="navigateToCourse('html-fundamentals')">
+                            Go to Course
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="course-card" data-type="programming" data-difficulty="easy" data-rating="4.7">
+                    <div class="course-image">
+                        <i class="fab fa-css3-alt"></i>
+                    </div>
+                    <div class="course-content">
+                        <div class="course-header">
+                            <h3>CSS Styling</h3>
+                            <div class="course-rating">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span>4.7</span>
+                            </div>
+                        </div>
+                        <p class="course-description">
+                            Create beautiful, responsive websites with CSS. Learn flexbox, grid, animations, and modern CSS techniques.
+                        </p>
+                        <div class="course-meta">
+                            <span class="difficulty easy">Easy</span>
+                            <span class="duration"><i class="fas fa-clock"></i> 6 weeks</span>
+                            <span class="students"><i class="fas fa-users"></i> 980 students</span>
+                        </div>
+                        <button class="course-btn" onclick="navigateToCourse('css-styling')">
+                            Go to Course
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="course-card" data-type="programming" data-difficulty="medium" data-rating="4.9">
+                    <div class="course-image">
+                        <i class="fab fa-js-square"></i>
+                    </div>
+                    <div class="course-content">
+                        <div class="course-header">
+                            <h3>JavaScript Mastery</h3>
+                            <div class="course-rating">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span>4.9</span>
+                            </div>
+                        </div>
+                        <p class="course-description">
+                            Become a JavaScript expert. Learn ES6+, async programming, DOM manipulation, and modern frameworks.
+                        </p>
+                        <div class="course-meta">
+                            <span class="difficulty medium">Medium</span>
+                            <span class="duration"><i class="fas fa-clock"></i> 8 weeks</span>
+                            <span class="students"><i class="fas fa-users"></i> 2.1k students</span>
+                        </div>
+                        <button class="course-btn" onclick="navigateToCourse('javascript-mastery')">
+                            Go to Course
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="course-card" data-type="programming" data-difficulty="medium" data-rating="4.8">
+                    <div class="course-image">
+                        <i class="fab fa-python"></i>
+                    </div>
+                    <div class="course-content">
+                        <div class="course-header">
+                            <h3>Python Programming</h3>
+                            <div class="course-rating">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span>4.8</span>
+                            </div>
+                        </div>
+                        <p class="course-description">
+                            Learn Python from basics to advanced. Data structures, algorithms, web development, and machine learning.
+                        </p>
+                        <div class="course-meta">
+                            <span class="difficulty medium">Medium</span>
+                            <span class="duration"><i class="fas fa-clock"></i> 10 weeks</span>
+                            <span class="students"><i class="fas fa-users"></i> 3.5k students</span>
+                        </div>
+                        <button class="course-btn" onclick="navigateToCourse('python-programming')">
+                            Go to Course
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="course-card" data-type="programming" data-difficulty="hard" data-rating="4.6">
+                    <div class="course-image">
+                        <i class="fab fa-java"></i>
+                    </div>
+                    <div class="course-content">
+                        <div class="course-header">
+                            <h3>Java Development</h3>
+                            <div class="course-rating">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span>4.6</span>
+                            </div>
+                        </div>
+                        <p class="course-description">
+                            Master Java programming and enterprise development. OOP, Spring framework, and microservices architecture.
+                        </p>
+                        <div class="course-meta">
+                            <span class="difficulty hard">Hard</span>
+                            <span class="duration"><i class="fas fa-clock"></i> 12 weeks</span>
+                            <span class="students"><i class="fas fa-users"></i> 1.8k students</span>
+                        </div>
+                        <button class="course-btn" onclick="navigateToCourse('java-development')">
+                            Go to Course
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="course-card" data-type="programming" data-difficulty="hard" data-rating="4.7">
+                    <div class="course-image">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <div class="course-content">
+                        <div class="course-header">
+                            <h3>C++ Programming</h3>
+                            <div class="course-rating">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span>4.7</span>
+                            </div>
+                        </div>
+                        <p class="course-description">
+                            Learn C++ for system programming and game development. Memory management, STL, and performance optimization.
+                        </p>
+                        <div class="course-meta">
+                            <span class="difficulty hard">Hard</span>
+                            <span class="duration"><i class="fas fa-clock"></i> 10 weeks</span>
+                            <span class="students"><i class="fas fa-users"></i> 1.5k students</span>
+                        </div>
+                        <button class="course-btn" onclick="navigateToCourse('cpp-programming')">
+                            Go to Course
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="course-card" data-type="programming" data-difficulty="medium" data-rating="4.8">
+                    <div class="course-image">
+                        <i class="fab fa-react"></i>
+                    </div>
+                    <div class="course-content">
+                        <div class="course-header">
+                            <h3>React Development</h3>
+                            <div class="course-rating">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span>4.8</span>
+                            </div>
+                        </div>
+                        <p class="course-description">
+                            Build modern web applications with React. Hooks, state management, routing, and testing.
+                        </p>
+                        <div class="course-meta">
+                            <span class="difficulty medium">Medium</span>
+                            <span class="duration"><i class="fas fa-clock"></i> 8 weeks</span>
+                            <span class="students"><i class="fas fa-users"></i> 2.3k students</span>
+                        </div>
+                        <button class="course-btn" onclick="navigateToCourse('react-development')">
+                            Go to Course
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="course-card" data-type="programming" data-difficulty="medium" data-rating="4.7">
+                    <div class="course-image">
+                        <i class="fab fa-node-js"></i>
+                    </div>
+                    <div class="course-content">
+                        <div class="course-header">
+                            <h3>Node.js Backend</h3>
+                            <div class="course-rating">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span>4.7</span>
+                            </div>
+                        </div>
+                        <p class="course-description">
+                            Master server-side JavaScript with Node.js. APIs, databases, authentication, and deployment.
+                        </p>
+                        <div class="course-meta">
+                            <span class="difficulty medium">Medium</span>
+                            <span class="duration"><i class="fas fa-clock"></i> 9 weeks</span>
+                            <span class="students"><i class="fas fa-users"></i> 1.9k students</span>
+                        </div>
+                        <button class="course-btn" onclick="navigateToCourse('nodejs-backend')">
+                            Go to Course
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Spoken Language Courses -->
+                <div class="course-card" data-type="spoken" data-difficulty="easy" data-rating="4.9">
+                    <div class="course-image">
+                        <i class="fas fa-globe-americas"></i>
+                    </div>
+                    <div class="course-content">
+                        <div class="course-header">
+                            <h3>English Mastery</h3>
+                            <div class="course-rating">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span>4.9</span>
+                            </div>
+                        </div>
+                        <p class="course-description">
+                            Improve your English fluency with native speakers. Grammar, pronunciation, and conversation practice.
+                        </p>
+                        <div class="course-meta">
+                            <span class="difficulty easy">Easy</span>
+                            <span class="duration"><i class="fas fa-clock"></i> 6 weeks</span>
+                            <span class="students"><i class="fas fa-users"></i> 4.2k students</span>
+                        </div>
+                        <button class="course-btn" onclick="navigateToCourse('english-mastery')">
+                            Go to Course
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="course-card" data-type="spoken" data-difficulty="medium" data-rating="4.8">
+                    <div class="course-image">
+                        <i class="fas fa-flag"></i>
+                    </div>
+                    <div class="course-content">
+                        <div class="course-header">
+                            <h3>French Language</h3>
+                            <div class="course-rating">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span>4.8</span>
+                            </div>
+                        </div>
+                        <p class="course-description">
+                            Learn French from basics to conversation. Grammar, vocabulary, and cultural insights from France.
+                        </p>
+                        <div class="course-meta">
+                            <span class="difficulty medium">Medium</span>
+                            <span class="duration"><i class="fas fa-clock"></i> 8 weeks</span>
+                            <span class="students"><i class="fas fa-users"></i> 2.8k students</span>
+                        </div>
+                        <button class="course-btn" onclick="navigateToCourse('french-language')">
+                            Go to Course
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="course-card" data-type="spoken" data-difficulty="medium" data-rating="4.7">
+                    <div class="course-image">
+                        <i class="fas fa-flag"></i>
+                    </div>
+                    <div class="course-content">
+                        <div class="course-header">
+                            <h3>Spanish Language</h3>
+                            <div class="course-rating">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span>4.7</span>
+                            </div>
+                        </div>
+                        <p class="course-description">
+                            Master Spanish with interactive lessons. From beginner to advanced conversation and business Spanish.
+                        </p>
+                        <div class="course-meta">
+                            <span class="difficulty medium">Medium</span>
+                            <span class="duration"><i class="fas fa-clock"></i> 10 weeks</span>
+                            <span class="students"><i class="fas fa-users"></i> 3.1k students</span>
+                        </div>
+                        <button class="course-btn" onclick="navigateToCourse('spanish-language')">
+                            Go to Course
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="course-card" data-type="spoken" data-difficulty="hard" data-rating="4.6">
+                    <div class="course-image">
+                        <i class="fas fa-flag"></i>
+                    </div>
+                    <div class="course-content">
+                        <div class="course-header">
+                            <h3>German Language</h3>
+                            <div class="course-rating">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span>4.6</span>
+                            </div>
+                        </div>
+                        <p class="course-description">
+                            Learn German grammar and conversation. Perfect for business, travel, and academic purposes.
+                        </p>
+                        <div class="course-meta">
+                            <span class="difficulty hard">Hard</span>
+                            <span class="duration"><i class="fas fa-clock"></i> 12 weeks</span>
+                            <span class="students"><i class="fas fa-users"></i> 1.7k students</span>
+                        </div>
+                        <button class="course-btn" onclick="navigateToCourse('german-language')">
+                            Go to Course
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="course-card" data-type="spoken" data-difficulty="hard" data-rating="4.5">
+                    <div class="course-image">
+                        <i class="fas fa-flag"></i>
+                    </div>
+                    <div class="course-content">
+                        <div class="course-header">
+                            <h3>Japanese Language</h3>
+                            <div class="course-rating">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span>4.5</span>
+                            </div>
+                        </div>
+                        <p class="course-description">
+                            Master Japanese with hiragana, katakana, and kanji. Learn pronunciation and cultural context.
+                        </p>
+                        <div class="course-meta">
+                            <span class="difficulty hard">Hard</span>
+                            <span class="duration"><i class="fas fa-clock"></i> 16 weeks</span>
+                            <span class="students"><i class="fas fa-users"></i> 1.3k students</span>
+                        </div>
+                        <button class="course-btn" onclick="navigateToCourse('japanese-language')">
+                            Go to Course
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="course-card" data-type="spoken" data-difficulty="hard" data-rating="4.4">
+                    <div class="course-image">
+                        <i class="fas fa-flag"></i>
+                    </div>
+                    <div class="course-content">
+                        <div class="course-header">
+                            <h3>Chinese Language</h3>
+                            <div class="course-rating">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span>4.4</span>
+                            </div>
+                        </div>
+                        <p class="course-description">
+                            Learn Mandarin Chinese with pinyin and characters. Business Chinese and cultural understanding.
+                        </p>
+                        <div class="course-meta">
+                            <span class="difficulty hard">Hard</span>
+                            <span class="duration"><i class="fas fa-clock"></i> 14 weeks</span>
+                            <span class="students"><i class="fas fa-users"></i> 1.1k students</span>
+                        </div>
+                        <button class="course-btn" onclick="navigateToCourse('chinese-language')">
+                            Go to Course
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="course-card" data-type="spoken" data-difficulty="medium" data-rating="4.7">
+                    <div class="course-image">
+                        <i class="fas fa-flag"></i>
+                    </div>
+                    <div class="course-content">
+                        <div class="course-header">
+                            <h3>Tamil Language</h3>
+                            <div class="course-rating">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span>4.7</span>
+                            </div>
+                        </div>
+                        <p class="course-description">
+                            Learn Tamil script and conversation. Perfect for connecting with Tamil culture and heritage.
+                        </p>
+                        <div class="course-meta">
+                            <span class="difficulty medium">Medium</span>
+                            <span class="duration"><i class="fas fa-clock"></i> 8 weeks</span>
+                            <span class="students"><i class="fas fa-users"></i> 2.2k students</span>
+                        </div>
+                        <button class="course-btn" onclick="navigateToCourse('tamil-language')">
+                            Go to Course
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="course-card" data-type="spoken" data-difficulty="easy" data-rating="4.8">
+                    <div class="course-image">
+                        <i class="fas fa-flag"></i>
+                    </div>
+                    <div class="course-content">
+                        <div class="course-header">
+                            <h3>Hindi Language</h3>
+                            <div class="course-rating">
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span>4.8</span>
+                            </div>
+                        </div>
+                        <p class="course-description">
+                            Master Hindi with Devanagari script. From basic conversation to advanced business Hindi.
+                        </p>
+                        <div class="course-meta">
+                            <span class="difficulty easy">Easy</span>
+                            <span class="duration"><i class="fas fa-clock"></i> 6 weeks</span>
+                            <span class="students"><i class="fas fa-users"></i> 3.6k students</span>
+                        </div>
+                        <button class="course-btn" onclick="navigateToCourse('hindi-language')">
+                            Go to Course
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>LearnHub</h3>
+                    <p>Your gateway to mastering programming and spoken languages through interactive, AI-powered learning experiences.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="courses.html">Courses</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-envelope"></i> support@learnhub.com</p>
+                    <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 LearnHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Welcome to LearnHub</h2>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Get Started</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
